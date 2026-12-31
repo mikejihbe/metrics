@@ -84,7 +84,7 @@ Histogram.prototype.percentiles = function(percentiles) {
 }
 
 Histogram.prototype.variance = function() {
-  return this.count < 1 ? null : this.varianceS / (this.count - 1);
+  return this.count < 1 ? null : (this.count === 1 ? 0 : this.varianceS / (this.count - 1));
 }
 
 Histogram.prototype.mean = function() {
