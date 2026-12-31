@@ -18,4 +18,13 @@ describe('Histogram', function() {
     expect(unifHist.min).to.equal(1);
     expect(unifHist.max).to.equal(9999);
   });
+
+  it('should return 0 for variance and stdDev when only one value is recorded.', function() {
+    var hist = new Histogram();
+    hist.update(42);
+
+    expect(hist.mean()).to.equal(42);
+    expect(hist.variance()).to.equal(0);
+    expect(hist.stdDev()).to.equal(0);
+  });
 });
